@@ -1,12 +1,17 @@
-using UnityEngine;
-using PlayFab.ClientModels;
 using PlayFab;
+using PlayFab.ClientModels;
+using TMPro;
+using UnityEngine;
 
 public class PlayfabManager : MonoBehaviour
 {
+    public TMP_InputField emailInput;
+    public TMP_InputField passwordInput;
+
     private LoginManager loginManager;
     private string savedEmailKey = "SavedEmail";
     private string userEmail;
+
 
     void Start()
     {
@@ -19,6 +24,11 @@ public class PlayfabManager : MonoBehaviour
             EmailLoginButtonClicked(savedEmail, "SavedPassword");
         }
     }
+    public void OnEmailLoginButtonClicked()
+    {
+        EmailLoginButtonClicked(emailInput.text, passwordInput.text);
+    }
+
     // example method of triggering email login
     public void EmailLoginButtonClicked(string email, string password)
     {
