@@ -407,10 +407,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b989be8954d07784f96b243bfce7dbd6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  planes:
-  - {fileID: 998229042}
-  - {fileID: 690405496}
-  - {fileID: 1692954861}
+  billboards:
+  - billboard: {fileID: 998229042}
+    link: https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/White_cat_watching_Wikipedia.jpg/250px-White_cat_watching_Wikipedia.jpg?utm_source=en.wikipedia.org&utm_campaign=parser&utm_content=thumbnail
+  - billboard: {fileID: 690405496}
+    link: https://i.redd.it/p4blvcjr4k5i1.png
+  - billboard: {fileID: 1692954861}
+    link: https://64.media.tumblr.com/1b38642e5e9a7ea461c70e1f741eccf6/856ad8fc9f97be71-f7/s540x810/b8e7c14619bc9497189d2838d1e7f0410fd445ff.jpg
 --- !u!114 &574903164
 MonoBehaviour:
   m_ObjectHideFlags: 0
