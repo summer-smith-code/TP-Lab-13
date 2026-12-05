@@ -8,7 +8,10 @@ using UnityEngine.Networking;
 
 public class WeatherManager : MonoBehaviour
 {
-    public Light sun;
+    public class WeatherData
+    {
+        XmlSerializer serializer = new XmlSerializer(typeof(WeatherData));
+    }
 
     public enum City
     {
@@ -19,31 +22,27 @@ public class WeatherManager : MonoBehaviour
         Honolulu
     }
 
-    [SerializeField] public City city;
-    private string xmlApi;
-
     [SerializeField] private Material[] skyboxes;
+    public Light sun;
+    public City city;
 
+    private string xmlApi;
     private Dictionary<string, Material> skyboxDict;
     private string weatherIconID;
 
-    private const string webImage = "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Cat_August_2010-4.jpg/2560px-Cat_August_2010-4.jpg";
-
-    public IEnumerator DownloadImage(Action<Texture2D> callback)
+    void Start()
     {
+        InitializeDictionary();
+        sun = GetComponent<Light>();
 
-        UnityWebRequest request = UnityWebRequestTexture.GetTexture(webImage);
-        yield return request.SendWebRequest();
-        callback(DownloadHandlerTexture.GetContent(request));
+        xmlApi = "http://api.openweathermap.org/data/2.5/weather?q=" + city + ",us&mode=xml&appid=3deb980fa62762c977d52625281e64ce";
+        StartCoroutine(GetWeatherXML(OnXMLDataLoaded));
     }
 
-    private Texture2D GetWebImage(Action<Texture2D> callback)
+    private IEnumerator GetWeatherXML(Action<string> callback)
     {
-        return;
+        return CallAPI(xmlApi, callback);
     }
-
-
-
 
     private IEnumerator CallAPI(string url, Action<string> callback)
     {
@@ -64,22 +63,8 @@ public class WeatherManager : MonoBehaviour
             }
         }
     }
-    void Start()
-    {
-        InitializeDictionary();
-        sun = GetComponent<Light>();
 
-        xmlApi = "http://api.openweathermap.org/data/2.5/weather?q=" + city + ",us&mode=xml&appid=3deb980fa62762c977d52625281e64ce";
-        StartCoroutine(GetWeatherXML(OnXMLDataLoaded));
-
-    }
-
-    public class WeatherData
-    {
-        XmlSerializer serializer = new XmlSerializer(typeof(WeatherData));
-
-    }
-    public void OnXMLDataLoaded(string data)
+    private void OnXMLDataLoaded(string data)
     {
         Debug.Log(data);
         XDocument doc = XDocument.Parse(data);
@@ -116,11 +101,6 @@ public class WeatherManager : MonoBehaviour
             sun.intensity = 0.2f;
             sun.color = new Color(0.5f, 0.5f, 1.0f); // cool moonlight color
         }
-    }
-
-    public IEnumerator GetWeatherXML(Action<string> callback)
-    {
-        return CallAPI(xmlApi, callback);
     }
 
     // populates dictionary with the icon id string and corresponding skybox material    
