@@ -27,6 +27,24 @@ public class WeatherManager : MonoBehaviour
     private Dictionary<string, Material> skyboxDict;
     private string weatherIconID;
 
+    private const string webImage = "https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Cat_August_2010-4.jpg/2560px-Cat_August_2010-4.jpg";
+
+    public IEnumerator DownloadImage(Action<Texture2D> callback)
+    {
+
+        UnityWebRequest request = UnityWebRequestTexture.GetTexture(webImage);
+        yield return request.SendWebRequest();
+        callback(DownloadHandlerTexture.GetContent(request));
+    }
+
+    private Texture2D GetWebImage(Action<Texture2D> callback)
+    {
+        return;
+    }
+
+
+
+
     private IEnumerator CallAPI(string url, Action<string> callback)
     {
         using (UnityWebRequest request = UnityWebRequest.Get(url))
